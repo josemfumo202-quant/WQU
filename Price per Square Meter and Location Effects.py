@@ -36,3 +36,43 @@ ax.legend()
 
 plt.tight_layout()
 plt.show()
+
+# Calculate statistics by state
+state_price_stats = (
+    df
+    .groupby("state")
+    ["price_per_m2"]                    # <--- "price_per_m2"
+    .agg(['mean', 'median', 'std'])
+    .sort_values(by='median', ascending=False)
+    
+    # Round to 2 decimal places for readability
+    .round(2)
+)
+
+
+print("Price per m2 Statistics by State:")
+state_price_stats
+
+# 1. Identify the states we want to plot (Top 3 and Bottom 3)
+top_states = state_price_stats.head(3).index.tolist()
+bottom_states = state_price_stats.tail(3).index.tolist()
+target_states = top_states + bottom_states
+
+# 2. Filter data by target_states
+df_states = df[df["state"].isin(stable_states)]
+
+# 3. Prepare data for plotting
+# Create a list of arrays, one for each state in our target list
+data_to_plot = [df_states[df_states["state"] == state]["price_per_m2"] 
+                for state in target_states]
+
+# 4. Plot
+fig, ax = plt.subplots()
+
+ax.boxplot(data_to_plot, tick_labels=target_states, vert=False)
+ax.set_title("Price per m² Distribution: Most vs. Least Expensive States")
+ax.set_xlabel("Price per m² [USD]")
+ax.set_ylabel("State")
+
+plt.tight_layout()
+plt.show()
