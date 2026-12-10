@@ -1,0 +1,11 @@
+# Ignore heavy data folders
+AMIS_Data/
+AMIS_Data v1/
+__pycache__/
+
+# Ignore data file extensions
+*.csv
+*.parquet
+*.zip
+*.h5
+*.feather
