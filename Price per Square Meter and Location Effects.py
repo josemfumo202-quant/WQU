@@ -59,7 +59,7 @@ bottom_states = state_price_stats.tail(3).index.tolist()
 target_states = top_states + bottom_states
 
 # 2. Filter data by target_states
-df_states = df[df["state"].isin(stable_states)]
+df_states = df[df["state"].isin(target_states)]
 
 # 3. Prepare data for plotting
 # Create a list of arrays, one for each state in our target list
