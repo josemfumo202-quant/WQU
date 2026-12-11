@@ -76,3 +76,31 @@ ax.set_ylabel("State")
 
 plt.tight_layout()
 plt.show()
+
+# kuona listing au sample size ya hio mikoa (rows zipo ngapi? ivo yani)
+df.groupby("state").size().loc[target_states]
+
+
+# 1. Correlation between size and price
+size_price_correlation = df[["area_m2", "price_usd"]].corr().iloc[0, 1]
+print(f"Correlation between area and price: {size_price_correlation:.3f}")
+
+# 2. Calculate variance components
+# Total variance in price_usd
+total_variance = df["price_usd"].var()
+
+# Between-state variance (variance of state_means)
+state_means = df.groupby("state")["price_usd"].mean()
+between_variance = state_means.var()
+
+# Within-state variance (average variance within each state)
+within_variance = df.groupby("state")["price_usd"].var().mean()
+
+# 3. Calculate percentages
+between_pct = (between_variance / total_variance) * 100
+within_pct = (within_variance / total_variance) * 100
+
+print(f"\nVariance Decomposition:")
+print(f"  Between-state variance: {between_pct:.1f}%")
+print(f"  Within-state variance: {within_pct:.1f}%")
+print(f"  Ratio (Between/Within): {between_variance/within_variance:.2f}")
